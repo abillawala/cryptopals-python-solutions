@@ -1,0 +1,32 @@
+# cryptopals-python-solutions
+Working through Cryptopals to learn applied cryptography
+
+## Layout
+ 
+| Path | Contents |
+|---|---|
+| `common/` | Reusable helpers (XOR, PKCS#7 padding, AES modes, MT19937) |
+| `set1/`, `set2/`, `set3/` | One script per challenge |
+| `tests/` | Unit tests for the shared code |
+| `notes/` | Short write-ups: what each attack is, why it works, how to prevent it |
+ 
+Rule I'm following: a library may provide the raw AES block operation, but modes (CBC, CTR) and attacks are my own implementations.
+ 
+## Running
+ 
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest
+python -m set1.c01_hex_to_base64   # run challenges as modules from the repo root
+```
+
+## Progress Table
+### Set 1
+| Challenge | Topic | Status | Takeaway |
+| --- | --- | --- | v |
+| 1 | hex to base 64 | 
+
+## Write-ups
+ 
+- [Set 1 notes](notes/set1.md)

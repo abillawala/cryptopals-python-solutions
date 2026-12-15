@@ -23,3 +23,16 @@ XOR is its own inverse (A^K)^K = A. The same operation encrypts and decrypts, wh
 
 Takeaway:
 XOR is reversible and simple, so security rests on the key.
+
+## Challenge 3
+What is it: 
+Breaking a single-byte XOR cipher by trying every key and scoring each result.
+
+Why it works: 
+There are only 256 keys, and the correct one is the only one that produced text with English-like frequencies.
+
+Why it matters for security:
+This type of encryption with a single-byte is searchable in finited time. Any cipher that leaks the statistics (a fixed key maps each pliantext byte to the same ciphertext byte everytime) of the plaintext is vulernable to frequency analysis.
+
+Takeaway:
+The scoring function gives us our more likely decryptions of the public encrypted message.

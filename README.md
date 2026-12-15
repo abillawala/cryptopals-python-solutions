@@ -27,7 +27,7 @@ python -m set1.c01_hex_to_base64   # run challenges as modules from the repo roo
 | --- | --- | --- | --- |
 | 1 | hex to base 64 | ☑ | Hex and base64 are encodings of the same raw bytes, not encryption
 | 2 | fixed XOR | ☑ | XOR is reversible
-| 3 | single-byte XOR cipher | ☐ |
+| 3 | single-byte XOR cipher | ☑ | single-byte XOR with fixed key is vulnerable to frequency analysis
 | 4 | detect single-character XOR | ☐ |
 | 5 | implement repeating-key XOR | ☐ |
 | 6 | break repeating-key XOR | ☐ |

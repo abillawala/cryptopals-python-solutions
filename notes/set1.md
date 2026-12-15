@@ -32,7 +32,20 @@ Why it works:
 There are only 256 keys, and the correct one is the only one that produced text with English-like frequencies.
 
 Why it matters for security:
-This type of encryption with a single-byte is searchable in finited time. Any cipher that leaks the statistics (a fixed key maps each pliantext byte to the same ciphertext byte everytime) of the plaintext is vulernable to frequency analysis.
+This type of encryption with a single-byte is searchable in finite time. Any cipher that leaks the statistics (a fixed key maps each pliantext byte to the same ciphertext byte everytime) of the plaintext is vulernable to frequency analysis.
 
 Takeaway:
 The scoring function gives us our more likely decryptions of the public encrypted message.
+
+## Challenge 4
+What is it: 
+Finding the line of hex encoded string in a file of hex strings, that has been encrypted by single-character XOR.
+
+Why it works: 
+The seach is small so the real line stands out. There are about 256 keys and 327 lines, a computer can do this instantly. The other lines are random bytes that add noise, the real line decrypts to text with English-like frequencies, so its best score is far above the rest.
+
+Why it matters for security:
+Lists of single-byte encrypted hex codes is searchable. Flooding a encrypted message with noise doesn't necessarily protect it. The scoring function was able to find it automatically, the encrypted line. We have established that single byte xor is a weak cipher, but a weak cipher with noise doesn't improve the defense.
+
+Takeaway:
+A good scoring function turns finding one weakly encrypted message in a pile of data into a cheap automated search. Plaintext structure leaks through ciphers that don't hide it. I also found out why max needs a key function when each entry is a nested tuple.

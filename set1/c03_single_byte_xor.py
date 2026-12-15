@@ -30,15 +30,19 @@ def scoring(text: bytes) :
             score -= 10.0
     return score
 
-def decrypt_single_byte_xor(hex_ciphertext) :
+def break_single_byte_xor(hex_ciphertext) :
     raw = bytes.fromhex(hex_ciphertext)
-    xor_candidates = [(i, single_byte_xor(raw, i)) for i in range(256)]
-    ranked = sorted(xor_candidates, key = lambda item: scoring(item[1]), reverse=True)
-    return ranked[:3]
+    xor_candidates = []
+    for key in range(256) :
+        plaintext = single_byte_xor(raw,key)
+        xor_candidates.append((scoring(plaintext), key, plaintext))
+    return max(xor_candidates)
 
-# print(decrypt_single_byte_xor(MESSAGE))
+# print(break_single_byte_xor(MESSAGE))
 # We get (88, b"Cooking MC's like a pound of bacon")
 # print(single_byte_xor(bytes.fromhex(MESSAGE),88))
 
 if __name__ == "__main__":
-    print(decrypt_single_byte_xor(MESSAGE))
+    score, key, plaintext = break_single_byte_xor(MESSAGE)
+    print(score, key, plaintext)
+    print(plaintext.decode())

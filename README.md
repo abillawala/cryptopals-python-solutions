@@ -24,8 +24,15 @@ python -m set1.c01_hex_to_base64   # run challenges as modules from the repo roo
 ## Progress Table
 ### Set 1
 | Challenge | Topic | Status | Takeaway |
-| --- | --- | --- | v |
-| 1 | hex to base 64 | 
+| --- | --- | --- | --- |
+| 1 | hex to base 64 | ☑ | Hex and base64 are encodings of the same raw bytes, not encryption
+| 2 | fixed XOR | ☐ |
+| 3 | single-byte XOR cipher | ☐ |
+| 4 | detect single-character XOR | ☐ |
+| 5 | implement repeating-key XOR | ☐ |
+| 6 | break repeating-key XOR | ☐ |
+| 7 | AES in ECB mode | ☐ |
+| 8 | detect AES in ECB mode | ☐ |
 
 ## Write-ups
  

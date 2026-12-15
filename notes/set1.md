@@ -49,3 +49,16 @@ Lists of single-byte encrypted hex codes is searchable. Flooding a encrypted mes
 
 Takeaway:
 A good scoring function turns finding one weakly encrypted message in a pile of data into a cheap automated search. Plaintext structure leaks through ciphers that don't hide it. I also found out why max needs a key function when each entry is a nested tuple.
+
+## Challenge 5
+What is it: 
+Encrypting plaintext using a repeating key XOR cipher.
+
+Why it works: 
+XOR works on each pair of bytes, iterating through the raw data of the plaintext and looping through the raw data of the key. Byte i of the plaintext is XORed with byte i % len(key) of the key. Decryption is the same operation, since XOR undoes itself.
+
+Why it matters for security:
+A key of length n splits the message into n interleaved streams, each encrypted with a single-byte XOR key. That means once the key length is known, the cipher reduces to n copies of the challenge 3 problem. The key is shorter than the message, so it's reused, and the plaintext's statistics leak. The unbreakable version, the one-time pad, needs a random key as long as the message that is never reused.
+
+Takeaway:
+Repeating the key trades away XOR's security for convenience.

@@ -1,3 +1,4 @@
+## Challenge 1
 What is it: 
 Converting a hex string to base64, operating only on raw bytes.
 
@@ -9,3 +10,16 @@ Neither base64 nor hex are encryption. They hide nothing because they are public
 
 Takeaway:
 Always decode to bytes/raw data first and then do the real work on bytes. Mixing up str and bytes can cause later bugs. I hit this when standard_b64encode returned bytes, not a string, so I had to decode it.
+
+## Challenge 2
+What is it: 
+Taking two equal-length buffers and produces their XOR combination.
+
+Why it works: 
+XOR works on each pair of bytes at the same position, comparing them bit by bit which is just modulo 2 addition. We are comparing 0s and 1s and outputting 1 where bits differ and 0 where they match.
+
+Why it matters for security:
+XOR is its own inverse (A^K)^K = A. The same operation encrypts and decrypts, which is why its the core of stream ciphers and the one-time pad. With a a random key that is as long as the message and never reused, XOR is secret.
+
+Takeaway:
+XOR is reversible and simple, so security rests on the key.

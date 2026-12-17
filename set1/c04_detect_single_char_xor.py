@@ -8,7 +8,8 @@ def detect_single_char_xor(filename: str) :
     with open(f'{filename}', 'r', encoding='utf-8') as f:
         for index, line in enumerate(f):
             clean_line = line.rstrip()
-            best_scoring.append((index, break_single_byte_xor(clean_line)))
+            best_scoring.append((index, 
+                                break_single_byte_xor(bytes.fromhex(clean_line))))
     return max(best_scoring, key=lambda item: item[1][0])
 
 # test

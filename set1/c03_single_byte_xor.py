@@ -30,11 +30,10 @@ def scoring(text: bytes) :
             score -= 10.0
     return score
 
-def break_single_byte_xor(hex_ciphertext) :
-    raw = bytes.fromhex(hex_ciphertext)
+def break_single_byte_xor(ciphertext: bytes) :
     xor_candidates = []
     for key in range(256) :
-        plaintext = single_byte_xor(raw,key)
+        plaintext = single_byte_xor(ciphertext,key)
         xor_candidates.append((scoring(plaintext), key, plaintext))
     return max(xor_candidates)
 
@@ -43,6 +42,7 @@ def break_single_byte_xor(hex_ciphertext) :
 # print(single_byte_xor(bytes.fromhex(MESSAGE),88))
 
 if __name__ == "__main__":
-    score, key, plaintext = break_single_byte_xor(MESSAGE)
+    raw_data = bytes.fromhex(MESSAGE)
+    score, key, plaintext = break_single_byte_xor(raw_data)
     print(score, key, plaintext)
     print(plaintext.decode())

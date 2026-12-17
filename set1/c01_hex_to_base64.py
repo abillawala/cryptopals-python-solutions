@@ -7,7 +7,7 @@ EXPECTED = "SSdtIGtpbGxpbmcgeW91ciBicmFpbiBsaWtlIGEgcG9pc29ub3VzIG11c2hyb29t"
 def hex_to_base64(hex_str: str) -> str:
     raw_bytes = bytes.fromhex(hex_str)
     base64_encoded = base64.standard_b64encode(raw_bytes)
-    base64_decoded = bytes.decode(base64_encoded)
+    base64_decoded = bytes.decode(base64_bytes)
 
     return base64_decoded
 

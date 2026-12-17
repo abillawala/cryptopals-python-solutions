@@ -78,3 +78,16 @@ A repeating key leaks its own length through the statistics of the ciphertext. O
 
 Takeaway:
 Repeating the key trades away XOR's security for convenience. Breaking the key length first made the rest a repeat of challenge 3.
+
+## Challenge 7
+What is it: 
+Decrypting Base64-encoded content that has been encrypted via AES-128 in ECB mode under a known key.
+
+Why it works:
+AES-128 is a block cipher. It takes a 16-byte block and a 16 byte key and produces a 16-byte block, and with the same key the operation can be reversed exactly. A block cipher only handles one block, so a mode of operation says how to handle a longer message. ECB is the simplest, pad the message to a multiple of 16 bytes (PKCS#7), split it into 16-byte blocks, and encrypt each block separately with the same key. Decryption does the same in reverse, block by block, and then strips the padding. I used pycryptodome for the raw AES operation and its unpad for the padding, which fits my rule that libraries supply AES and I write the modes. 
+
+Why it matters for security:
+Unlike the XOR schemes I broke in challenges 3 to 6, there's no known practical way to recover the plaintext without the key. But ECB encrypts every 16-byte block independently with the same key, so identical plaintext blocks always produce identical ciphertext blocks. In my example, a message with a repeated block produced a repeated block in the ciphertext. Someone who never sees the key can still tell which blocks of the message were equal, so the structure of the plaintext leaks. It's the same kind of weakness as repeating-key XOR: the cipher's output reveals a pattern in the input. A strong cipher isn't enough, because how it's applied to a longer message matters too.
+
+Takeaway:
+Security depends on the mode as well as the cipher.

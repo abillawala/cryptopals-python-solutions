@@ -30,8 +30,8 @@ python -m set1.c01_hex_to_base64   # run challenges as modules from the repo roo
 | 3 | single-byte XOR cipher | ☑ | single-byte XOR with fixed key is vulnerable to frequency analysis
 | 4 | detect single-character XOR | ☑ | data noise is no proper defense
 | 5 | implement repeating-key XOR | ☑ | Repeating keys is based in single-byte XOR
-| 6 | break repeating-key XOR | ☐ |
-| 7 | AES in ECB mode | ☐ |
+| 6 | break repeating-key XOR | ☑ | Repeating keys leaves encryption vulnerable to known pattern analysis
+| 7 | AES in ECB mode | ☑ | ECB mode is generally weak
 | 8 | detect AES in ECB mode | ☐ |
 
 ## Write-ups

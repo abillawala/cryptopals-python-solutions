@@ -2,7 +2,6 @@
 # Task: Decrypt a file that has been base64'd after being encrypted with 
 # repeating-key XOR.
 import base64
-from set1.c02_fixed_xor import fixed_xor 
 from set1.c03_single_byte_xor import break_single_byte_xor, scoring
 from set1.c05_repeating_key_xor import encrypt_repeating_key_xor
 

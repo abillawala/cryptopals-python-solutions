@@ -34,6 +34,19 @@ python -m set1.c01_hex_to_base64   # run challenges as modules from the repo roo
 | 7 | AES in ECB mode | ☑ | ECB mode is generally weak
 | 8 | detect AES in ECB mode | ☑ | cipher's output shouldn't reveal anything about the structure of the input.
 
+### Set 2
+| Challenge | Topic | Status | Takeaway |
+| --- | --- | --- | --- |
+| 9 | implement PKCS#7 padding | ☑ | Padding isn't a security enhancer, it exists so block ciphers can handle any length
+| 10 | implement CBC mode | ☐ | 
+| 11 | An ECB/CBC mode | ☐ |
+| 12 | byte-at-a-time ECB decryption (simple) | ☐ |
+| 13 | ECB cut and paste | ☐ |
+| 14 | byte-at-a-time ECB decryption (harder) | ☐ | 
+| 15 | PKCS#7 padding validation | ☐ | 
+| 16 | CBC bitflipping attacks | ☐ |
+
 ## Write-ups
  
 - [Set 1 notes](notes/set1.md)
+- [Set 2 notes](notes/set2.md)

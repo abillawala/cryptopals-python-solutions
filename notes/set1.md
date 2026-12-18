@@ -91,3 +91,16 @@ Unlike the XOR schemes I broke in challenges 3 to 6, there's no known practical 
 
 Takeaway:
 Security depends on the mode as well as the cipher.
+
+## Challenge 8
+What is it: 
+Detect which hex-encoded ciphertext has been encrypted with ECB
+
+Why it works:
+Mode ECB encrypts each 16-byte block separately with the same key, and AES is deterministic, so identical plaintext blocks always produce identical ciphertext blocks. So we expect the ciphertext that was encrypted with ECB to contain duplicate blocks. So after decoding each hex line to bytes, split into 16 byte blocks, and counting duplicates, Line 133 had 3 duplicate blocks, and every other line had none.
+
+Why it matters for security:
+The attack doesn't need a key or decryption. An attacker only looks at the ciphertext, and the repeats alone reveal that the message was ECB-encrypted and that its plaintext had repeated blocks. That's information leaking from a strong cipher, and the cause is how the blocks are combined, not AES itself. In challenge 7 I saw the same property in my own example.
+
+Takeaway:
+A cipher's output shouldn't reveal anything about the structure of the input. ECB fails because identical inputs give identical outputs, so patterns in the plaintext show through.

@@ -32,7 +32,7 @@ python -m set1.c01_hex_to_base64   # run challenges as modules from the repo roo
 | 5 | implement repeating-key XOR | ☑ | Repeating keys is based in single-byte XOR
 | 6 | break repeating-key XOR | ☑ | Repeating keys leaves encryption vulnerable to known pattern analysis
 | 7 | AES in ECB mode | ☑ | ECB mode is generally weak
-| 8 | detect AES in ECB mode | ☐ |
+| 8 | detect AES in ECB mode | ☑ | cipher's output shouldn't reveal anything about the structure of the input.
 
 ## Write-ups
  
